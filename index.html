@@ -119,6 +119,14 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg-primary);co
 .modal-close{background:none;border:none;color:var(--text-muted);font-size:24px;cursor:pointer;padding:4px 8px;border-radius:6px}
 .modal-close:hover{color:var(--accent-red);background:rgba(239,68,68,.1)}
 .modal-body{padding:20px;max-height:70vh;overflow-y:auto}
+.chart-modal-box{max-width:1200px;width:95vw;margin-top:20px}
+.chart-modal-canvas-wrap{position:relative;width:100%;height:70vh;min-height:400px}
+.table-modal-body{padding:0;max-height:80vh;overflow:auto}
+.table-modal-body .table-scroll{max-height:none;overflow:visible}
+.card-header-right{display:flex;align-items:center;gap:8px;margin-left:auto}
+.chart-expand-btn{background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.25);color:var(--accent-blue);font-size:11px;font-weight:600;padding:3px 9px;border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:all .2s;white-space:nowrap}
+.chart-expand-btn:hover{background:rgba(59,130,246,.22);border-color:var(--accent-blue);transform:translateY(-1px)}
+.chart-container canvas{cursor:zoom-in}
 .empty-state{text-align:center;padding:40px 20px;color:var(--text-muted)}
 .empty-state .empty-icon{font-size:40px;margin-bottom:12px;opacity:.5}
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
@@ -139,7 +147,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg-primary);co
 @media(max-width:768px){.notice-banner{margin:0 14px 10px;padding:10px 14px;font-size:11px}.notice-banner .notice-title{font-size:12px}}
 @media(max-width:768px){.dash-header-inner{flex-direction:column;align-items:flex-start}.header-controls{width:100%}.kpi-grid{grid-template-columns:repeat(2,1fr)}.dash-main{padding:12px 14px 40px}.nav-tab{padding:10px 6px;font-size:12px}}
 @media(max-width:480px){.kpi-grid{grid-template-columns:1fr}}
-@media print{body{background:#fff!important;color:#000!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.dash-header{position:static!important;background:#1a365d!important;-webkit-print-color-adjust:exact}.dash-header h1{color:#fff!important}.dash-header .subtitle{color:#ccc!important}.header-controls,.nav-tabs,.btn,.btn-success,.data-status,.loading-overlay,.modal-overlay{display:none!important}.section-panel{display:block!important}.section-panel.active{display:block!important}.card{break-inside:avoid;border:1px solid #ddd!important;background:#fff!important}.card-header{background:#f5f7fa!important;border-bottom:1px solid #ddd!important}.card-header h3{color:#1a365d!important}.kpi-card{border:1px solid #ddd!important;background:#fafbfc!important;break-inside:avoid}.kpi-card .kpi-value{color:#1a365d!important}.kpi-card .kpi-label{color:#666!important}.data-table th{background:#e8edf3!important;color:#333!important}.data-table td{color:#333!important;border-bottom:1px solid #eee!important}.clf-card{border:1px solid #ddd!important;background:#fafbfc!important;break-inside:avoid}.clf-card .clf-name{color:#000!important}.block-btn{display:none!important}.chart-container{height:200px!important}.chart-container.tall{height:250px!important}canvas{max-width:100%!important}.badge-green{background:#e6f7ee!important;color:#065f46!important}.badge-red{background:#fde8e8!important;color:#7f1d1d!important}.badge-amber{background:#fef3c7!important;color:#78350f!important}.quality-item{border-bottom:1px solid #eee!important}.indicator-item{border:1px solid #eee!important;background:#fafbfc!important}.indicator-item .ind-label{color:#666!important}.indicator-item .ind-value{color:#000!important}.empty-state p{color:#666!important}}
+@media print{body{background:#fff!important;color:#000!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.dash-header{position:static!important;background:#1a365d!important;-webkit-print-color-adjust:exact}.dash-header h1{color:#fff!important}.dash-header .subtitle{color:#ccc!important}.header-controls,.nav-tabs,.btn,.btn-success,.data-status,.loading-overlay,.modal-overlay,.chart-expand-btn{display:none!important}.section-panel{display:block!important}.section-panel.active{display:block!important}.card{break-inside:avoid;border:1px solid #ddd!important;background:#fff!important}.card-header{background:#f5f7fa!important;border-bottom:1px solid #ddd!important}.card-header h3{color:#1a365d!important}.kpi-card{border:1px solid #ddd!important;background:#fafbfc!important;break-inside:avoid}.kpi-card .kpi-value{color:#1a365d!important}.kpi-card .kpi-label{color:#666!important}.data-table th{background:#e8edf3!important;color:#333!important}.data-table td{color:#333!important;border-bottom:1px solid #eee!important}.clf-card{border:1px solid #ddd!important;background:#fafbfc!important;break-inside:avoid}.clf-card .clf-name{color:#000!important}.block-btn{display:none!important}.chart-container{height:200px!important}.chart-container.tall{height:250px!important}canvas{max-width:100%!important}.badge-green{background:#e6f7ee!important;color:#065f46!important}.badge-red{background:#fde8e8!important;color:#7f1d1d!important}.badge-amber{background:#fef3c7!important;color:#78350f!important}.quality-item{border-bottom:1px solid #eee!important}.indicator-item{border:1px solid #eee!important;background:#fafbfc!important}.indicator-item .ind-label{color:#666!important}.indicator-item .ind-value{color:#000!important}.empty-state p{color:#666!important}}
 </style>
 </head>
 <body>
@@ -247,17 +255,17 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg-primary);co
   </div>
   <div class="panel-row cols-1-2">
     <div class="card">
-      <div class="card-header"><h3>🏆 Top Blocks</h3></div>
+      <div class="card-header"><h3>🏆 Top Blocks</h3><div class="card-header-right"><button type="button" class="chart-expand-btn" onclick="openCardModal(this)" title="Open larger view">⛶ Expand</button></div></div>
       <div class="card-body no-pad"><div class="table-scroll" id="topBlocksTable"></div></div>
     </div>
     <div class="card">
-      <div class="card-header"><h3>📋 Block Summary</h3><span class="card-badge badge-green" id="clfCountTotal">0 CLFs</span></div>
+      <div class="card-header"><h3>📋 Block Summary</h3><div class="card-header-right"><span class="card-badge badge-green" id="clfCountTotal">0 CLFs</span><button type="button" class="chart-expand-btn" onclick="openCardModal(this)" title="Open larger view">⛶ Expand</button></div></div>
       <div class="card-body no-pad"><div class="table-scroll" id="blockSummaryTable"></div></div>
     </div>
   </div>
   <div class="panel-row cols-2">
     <div class="card">
-      <div class="card-header"><h3>⚠️ Non-Performing CLFs</h3></div>
+      <div class="card-header"><h3>⚠️ Non-Performing CLFs</h3><div class="card-header-right"><button type="button" class="chart-expand-btn" onclick="openCardModal(this)" title="Open larger view">⛶ Expand</button></div></div>
       <div class="card-body no-pad"><div class="table-scroll" id="npClfTable"></div></div>
     </div>
     <div class="card">
@@ -283,7 +291,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg-primary);co
       <div class="card-body"><div class="chart-container"><canvas id="chartQuality"></canvas></div></div>
     </div>
     <div class="card">
-      <div class="card-header"><h3>⚠️ Issues & Flags</h3></div>
+      <div class="card-header"><h3>⚠️ Issues & Flags</h3><div class="card-header-right"><button type="button" class="chart-expand-btn" onclick="openCardModal(this)" title="Open larger view">⛶ Expand</button></div></div>
       <div class="card-body no-pad" id="dataIssuesList"></div>
     </div>
   </div>
@@ -293,7 +301,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg-primary);co
       <div class="card-body"><div class="chart-container"><canvas id="chartMissingSector"></canvas></div></div>
     </div>
     <div class="card">
-      <div class="card-header"><h3>🔎 Abnormal Values</h3></div>
+      <div class="card-header"><h3>🔎 Abnormal Values</h3><div class="card-header-right"><button type="button" class="chart-expand-btn" onclick="openCardModal(this)" title="Open larger view">⛶ Expand</button></div></div>
       <div class="card-body no-pad" id="abnormalValuesList"></div>
     </div>
   </div>
@@ -324,13 +332,35 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg-primary);co
 
 </main>
 
-<div class="modal-overlay" id="clfModal">
+<div class="modal-overlay" id="clfModal" onclick="if(event.target===this)closeModal()">
   <div class="modal-box">
     <div class="modal-header">
       <h3 id="modalTitle">CLF Detail</h3>
       <button class="modal-close" onclick="closeModal()">&times;</button>
     </div>
     <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="chartModal" onclick="if(event.target===this)closeChartModal()">
+  <div class="modal-box chart-modal-box">
+    <div class="modal-header">
+      <h3 id="chartModalTitle">Chart Visualization</h3>
+      <button class="modal-close" onclick="closeChartModal()">&times;</button>
+    </div>
+    <div class="modal-body" style="max-height:82vh">
+      <div class="chart-modal-canvas-wrap"><canvas id="chartModalCanvas"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="tableModal" onclick="if(event.target===this)closeTableModal()">
+  <div class="modal-box chart-modal-box" style="max-width:1360px">
+    <div class="modal-header">
+      <h3 id="tableModalTitle">Expanded View</h3>
+      <button class="modal-close" onclick="closeTableModal()">&times;</button>
+    </div>
+    <div class="modal-body table-modal-body" id="tableModalBody"></div>
   </div>
 </div>
 
@@ -341,7 +371,7 @@ const SHEET_ID = '1bKDTc-7bi2sbAR5vgtdY9vhMX84UuV96778B5KpSfh8';
 const SHEET_GID = '1299678974';
 const SHEET_URL = 'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/export?format=csv&gid='+SHEET_GID;
 // Column aliases where the sheet header differs from dashboard indicator names
-const COL_ALIASES = {'Receipt':'Receipt A/c','Payment':'Payment A/c'};
+const COL_ALIASES = {'Receipt':'Receipt A/c','Payment':'Payment A/c','Idle Fund':'Idle fund'};
 
 const BLOCKS = {
   Mawshynrut:["SAINDUR IA KA LAWEI CLF MULTIPURPOSE COOPERATIVE SOCIETY LTD","RYMPEI BAIAR CLUSTER LEVEL FEDERATION CLF","NONGTREI IONG BI CLUSTER LEVEL FEDERATION UMSOHPIENG","KURANGSAL CLF WOMEN MULTI PURPOSE COOPERATIVE SOCIETY","JINGKIENG BASKHEM CLF NONGJRI CIRCLE","MAWJAM CLF PORLA","NONGTREI ASOR CLF"],
@@ -470,12 +500,18 @@ function getMonthsInRange(startMonth, endMonth){
   return months;
 }
 
+function isFilled(val){return val!==''&&val!==null&&val!==undefined}
+function escapeHtml(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+
 function getAprilMonth(selectedMonth){
-  const y=selectedMonth.split('-')[0];
-  return y+'-04';
+  if(!selectedMonth) return '2026-04';
+  const [y,m]=selectedMonth.split('-').map(Number);
+  if(y===2026&&m<4) return '2026-04';
+  return (m<4?y-1:y)+'-04';
 }
 
-// Reads the "Cumulative - ..." (Sl. No. 8) baseline figures submitted for months before April of the FY
+// Reads the "Cumulative - ..." (Sl. No. 8) baseline figures submitted for months before April of the FY,
+// falling back to the row's monthly column if the Cumulative column was left blank.
 function getBaselineCumulative(b,clf,selectedMonth){
   const april=getAprilMonth(selectedMonth);
   const base={};
@@ -487,12 +523,33 @@ function getBaselineCumulative(b,clf,selectedMonth){
           const stripped=k.substring('Cumulative - '.length);
           const ind=COL_ALIASES[stripped]||stripped;
           const v=Number(r.indicators[k]);
-          if(!isNaN(v)&&base[ind]===undefined) base[ind]=v;
+          if(isFilled(r.indicators[k])&&!isNaN(v)&&base[ind]===undefined) base[ind]=v;
+        }
+      });
+      Object.keys(r.indicators).forEach(k=>{
+        if(k.indexOf('Cumulative - ')!==0){
+          const ind=COL_ALIASES[k]||k;
+          const v=Number(r.indicators[k]);
+          if(isFilled(r.indicators[k])&&!isNaN(v)&&base[ind]===undefined) base[ind]=v;
         }
       });
     });
   return base;
 }
+
+// Point-in-time balance/stock indicators: cumulative uses the latest reported value, not a multi-month sum
+const SNAPSHOT_INDICATORS = new Set([
+  'No. of SHG Having Active Loan','No. of SHG Having NPA','Idle fund','Loan Outstanding',
+  'No. of SHG in CLF','No. of Members Having Aadhaar','No. of SHGs Completed LokOS Profiling',
+  'No. of SHGs Completed Transaction','No. of VOs Completed LokOS Profiling','No. of VOs Completed Transaction',
+  'No. of Cadre Registered in LokOS','No. of VOs having Bank A/C','No. of SHGs having Bank A/C',
+  'Cadre AW','Cadre MBK','Cadre MCP','Cadre BRT','Cadre CGHA','Cadre LRP','Cadre Bank Sakhi',
+  'Cadre Financial Literacy','Cadre Krishi Sakhi','Cadre Pashu Sakhi','Cadre CRP-EP','Cadre ACRP','Cadre MIS','Cadre ICRP',
+  'SHG Grade A','SHG Grade B','SHG Grade C','SHG Grade D','VO Grade A','VO Grade B','VO Grade C','VO Grade D',
+  'SHG Annual Audit Completed','VO Annual Audit Completed','SHG Completed MCP','Functional Sub Committee',
+  'Potential Lakhpati Didi','Lakhpati Didi'
+]);
+function isSnapshotIndicator(name){return SNAPSHOT_INDICATORS.has(name)}
 
 // Returns cumulative data structure: { block → clf → indicator → { monthly, cumulative } }
 function getCumulativeData(selectedMonth){
@@ -512,14 +569,20 @@ function getCumulativeData(selectedMonth){
       const baseline=getBaselineCumulative(b,clf,selectedMonth);
       const isPreApril=selectedMonth<april;
       allInds.forEach(ind=>{
+        const isSnap=isSnapshotIndicator(ind);
         let cumul=baseline[ind]||0;
         let monthly=0;
         months.forEach(m=>{
           const mData=allData.filter(x=>x.block===b&&x.clf===clf&&x.month===m);
           const d=mData[0];
-          const val=d?Number(d.indicators[ind]||0):0;
+          const raw=d?d.indicators[ind]:undefined;
+          const val=isFilled(raw)?Number(raw):NaN;
           if(!isNaN(val)){
-            cumul+=val;
+            if(isSnap){
+              cumul=val;
+            } else {
+              cumul+=val;
+            }
             if(m===selectedMonth) monthly=val;
           }
         });
@@ -584,13 +647,26 @@ function computeDuplicates(){
   return dupes;
 }
 
+function parseSubmissionTime(d){
+  const raw=String(d.timestamp||d.submissionDate||'').trim();
+  if(!raw) return 0;
+  const parsed=Date.parse(raw);
+  return isNaN(parsed)?raw:parsed;
+}
+
 function dedupeData(){
   const latest={};
   allData.forEach(d=>{
     const key=(d.block||'')+'||'+(d.clf||'')+'||'+(d.month||'');
-    const ts=String(d.timestamp||d.submissionDate||'');
+    const ts=parseSubmissionTime(d);
     const prev=latest[key];
-    if(!prev||ts>=String(prev.timestamp||prev.submissionDate||'')) latest[key]=d;
+    if(!prev){latest[key]=d;return;}
+    const pts=parseSubmissionTime(prev);
+    if(typeof ts==='number'&&typeof pts==='number'){
+      if(ts>=pts) latest[key]=d;
+    } else if(String(ts)>=String(pts)){
+      latest[key]=d;
+    }
   });
   allData=allData.filter(d=>{
     const key=(d.block||'')+'||'+(d.clf||'')+'||'+(d.month||'');
@@ -1124,7 +1200,7 @@ function renderOverview(){
   const banner=document.getElementById('noDataBanner');
   if(banner){
     if(sel.clf && data.length===0){
-      banner.innerHTML=`<div class="no-data-banner"><span style="font-size:22px">📭</span><div><strong>No data submitted</strong><br><span style="color:var(--text-muted);font-size:12px">No submission from <strong>${sel.clf}</strong> in ${m}. Showing zero values.</span></div></div>`;
+      banner.innerHTML=`<div class="no-data-banner"><span style="font-size:22px">📭</span><div><strong>No data submitted</strong><br><span style="color:var(--text-muted);font-size:12px">No submission from <strong>${escapeHtml(sel.clf)}</strong> in ${escapeHtml(m)}. Showing zero values.</span></div></div>`;
       banner.style.display='block';
     } else {
       banner.style.display='none';
@@ -1138,7 +1214,7 @@ function renderOverview(){
     if(dupes.length>0){
       let rowsHtml='';
       dupes.forEach(d=>{
-        rowsHtml+=`<div style="padding:4px 0;border-bottom:1px solid rgba(239,68,68,.15);font-size:11px"><strong>${d.clf}</strong> <span style="color:#991b1b;opacity:.7">${d.block} | ${d.month}</span> — <strong style="color:#dc2626">${d.count} entries</strong></div>`;
+        rowsHtml+=`<div style="padding:4px 0;border-bottom:1px solid rgba(239,68,68,.15);font-size:11px"><strong>${escapeHtml(d.clf)}</strong> <span style="color:#991b1b;opacity:.7">${escapeHtml(d.block)} | ${escapeHtml(d.month)}</span> — <strong style="color:#dc2626">${d.count} entries</strong></div>`;
       });
       dupBanner.innerHTML=`<div class="notice-icon">⚠️</div><div class="notice-content"><div class="notice-title" style="color:#991b1b">Duplicate Entries Detected — ${dupes.length} CLF${dupes.length>1?'s':''}</div><div>These CLFs had multiple submissions for the same month. The dashboard automatically keeps only the most recent submission for each month, so totals are not double-counted.</div><div style="margin-top:6px;max-height:140px;overflow-y:auto">${rowsHtml}</div></div>`;
       dupBanner.style.display='flex';
@@ -1153,23 +1229,32 @@ function renderOverview(){
   const compRate=totalClfs>0?Math.round((subClfs/totalClfs)*100):0;
 
   let totI=0,filI=0,empI=0;
-  data.forEach(d=>{SECTIONS.forEach(s=>s.indicators.forEach(i=>{totI++;if(d.indicators[i]!=='')filI++;else empI++}))});
+  data.forEach(d=>{SECTIONS.forEach(s=>s.indicators.forEach(i=>{totI++;if(isFilled(d.indicators[i]))filI++;else empI++}))});
   const dq=totI>0?Math.round((filI/totI)*100):0;
 
-  // For pre-April months, fetch baseline values to display meaningful KPIs
+  // For pre-April months, fetch baseline values (Cumulative - ... with fallback to monthly column)
   const april=getAprilMonth(m);
   const isPreApril=m<april;
   let baseSum={};
   if(isPreApril){
     data.forEach(d=>{
+      const rowBase={};
       Object.keys(d.indicators).forEach(k=>{
         if(k.indexOf('Cumulative - ')===0){
           const stripped=k.substring('Cumulative - '.length);
           const ind=COL_ALIASES[stripped]||stripped;
           const v=Number(d.indicators[k]);
-          if(!isNaN(v)) baseSum[ind]=(baseSum[ind]||0)+v;
+          if(isFilled(d.indicators[k])&&!isNaN(v)) rowBase[ind]=v;
         }
       });
+      Object.keys(d.indicators).forEach(k=>{
+        if(k.indexOf('Cumulative - ')!==0){
+          const ind=COL_ALIASES[k]||k;
+          const v=Number(d.indicators[k]);
+          if(isFilled(d.indicators[k])&&!isNaN(v)&&rowBase[ind]===undefined) rowBase[ind]=v;
+        }
+      });
+      Object.keys(rowBase).forEach(ind=>{baseSum[ind]=(baseSum[ind]||0)+rowBase[ind]});
     });
   }
 
@@ -1218,13 +1303,13 @@ function renderBlockSubChart(data,bl){
 }
 
 function renderSectorCovChart(data){
-  const sd=SECTIONS.map(s=>{let f=0,t=0;data.forEach(d=>s.indicators.forEach(i=>{t++;if(d.indicators[i]!=='')f++}));return{n:s.name,r:t>0?Math.round((f/t)*100):0,c:s.color}});
+  const sd=SECTIONS.map(s=>{let f=0,t=0;data.forEach(d=>s.indicators.forEach(i=>{t++;if(isFilled(d.indicators[i]))f++}));return{n:s.name,r:t>0?Math.round((f/t)*100):0,c:s.color}});
   newChart('chartSectorCoverage','radar',{labels:sd.map(s=>s.n.replace(' Report','').replace(' Livelihood','')),datasets:[{label:'Coverage %',data:sd.map(s=>s.r),backgroundColor:'rgba(59,130,246,.15)',borderColor:'#3b82f6',borderWidth:2,pointBackgroundColor:sd.map(s=>s.c),pointRadius:5}]},{responsive:true,maintainAspectRatio:false,scales:{r:{beginAtZero:true,max:100,ticks:{display:false,stepSize:20},grid:{color:'rgba(42,45,62,.5)'},pointLabels:{color:'#9498b3',font:{size:10}}}},plugins:{legend:{display:false}}});
 }
 
 function renderTopBlocks(data,m,bl){
   bl=bl||Object.keys(BLOCKS);
-  const bp=bl.map(b=>{const bd=data.filter(d=>d.block===b);let f=0,t=0;bd.forEach(d=>{SECTIONS.forEach(s=>s.indicators.forEach(i=>{t++;if(d.indicators[i]!=='')f++}))});const r=t>0?Math.round((f/t)*100):0;return{block:b,sub:new Set(data.filter(d=>d.block===b).map(d=>d.clf)).size,rate:r}}).sort((a,b)=>b.rate-a.rate);
+  const bp=bl.map(b=>{const bd=data.filter(d=>d.block===b);let f=0,t=0;bd.forEach(d=>{SECTIONS.forEach(s=>s.indicators.forEach(i=>{t++;if(isFilled(d.indicators[i]))f++}))});const r=t>0?Math.round((f/t)*100):0;return{block:b,sub:new Set(data.filter(d=>d.block===b).map(d=>d.clf)).size,rate:r}}).sort((a,b)=>b.rate-a.rate);
   let h='<table class="data-table"><thead><tr><th>#</th><th>Block</th><th>Submitted</th><th>Coverage</th><th>Score</th></tr></thead><tbody>';
   bp.forEach((b,i)=>{const c=b.rate>80?'var(--accent-green)':b.rate>50?'var(--accent-amber)':'var(--accent-red)';h+=`<tr><td style="color:var(--text-muted)">${i+1}</td><td style="font-weight:600;color:var(--text-primary)">${b.block}</td><td>${b.sub}</td><td><div class="progress"><div class="progress-fill" style="width:${b.rate}%;background:${c}"></div></div></td><td><span style="color:${c};font-weight:700">${b.rate}%</span></td></tr>`});
   h+='</tbody></table>';
@@ -1233,18 +1318,18 @@ function renderTopBlocks(data,m,bl){
 
 function renderBlockSummary(data,bl,m){
   let h='<table class="data-table"><thead><tr><th>Block</th><th>CLFs</th><th>Submitted</th><th>Completion</th><th>Quality</th><th>Status</th></tr></thead><tbody>';
-  bl.forEach(b=>{const t=getClfCount(b);const s=new Set(data.filter(d=>d.block===b).map(d=>d.clf)).size;const r=t>0?Math.round((s/t)*100):0;let f=0,tot=0;data.filter(d=>d.block===b).forEach(d=>{SECTIONS.forEach(se=>se.indicators.forEach(i=>{tot++;if(d.indicators[i]!=='')f++}))});const q=tot>0?Math.round((f/tot)*100):0;const sc=r>=80?'badge-green':r>=50?'badge-amber':'badge-red';const st=r>=80?'On Track':r>=50?'Partial':'Behind';h+=`<tr><td style="font-weight:600">${b}</td><td>${t}</td><td>${s}</td><td><span style="font-weight:700;color:${r>=80?'var(--accent-green)':r>=50?'var(--accent-amber)':'var(--accent-red)'}">${r}%</span></td><td><span style="font-weight:700;color:${q>=80?'var(--accent-green)':q>=50?'var(--accent-amber)':'var(--accent-red)'}">${q}%</span></td><td><span class="badge ${sc}">${st}</span></td></tr>`});
+  bl.forEach(b=>{const t=getClfCount(b);const s=new Set(data.filter(d=>d.block===b).map(d=>d.clf)).size;const r=t>0?Math.round((s/t)*100):0;let f=0,tot=0;data.filter(d=>d.block===b).forEach(d=>{SECTIONS.forEach(se=>se.indicators.forEach(i=>{tot++;if(isFilled(d.indicators[i]))f++}))});const q=tot>0?Math.round((f/tot)*100):0;const sc=r>=80?'badge-green':r>=50?'badge-amber':'badge-red';const st=r>=80?'On Track':r>=50?'Partial':'Behind';h+=`<tr><td style="font-weight:600">${b}</td><td>${t}</td><td>${s}</td><td><span style="font-weight:700;color:${r>=80?'var(--accent-green)':r>=50?'var(--accent-amber)':'var(--accent-red)'}">${r}%</span></td><td><span style="font-weight:700;color:${q>=80?'var(--accent-green)':q>=50?'var(--accent-amber)':'var(--accent-red)'}">${q}%</span></td><td><span class="badge ${sc}">${st}</span></td></tr>`});
   h+='</tbody></table>';
   document.getElementById('blockSummaryTable').innerHTML=h;
 }
 
 function renderNpClf(data,bl,m){
   const np=[];
-  bl.forEach(b=>{BLOCKS[b].forEach(clf=>{const d=data.find(x=>x.block===b&&x.clf===clf);if(!d){np.push({block:b,clf,reason:'No submission',score:0});return}let f=0,t=0;SECTIONS.forEach(s=>s.indicators.forEach(i=>{t++;if(d.indicators[i]!=='')f++}));const r=t>0?Math.round((f/t)*100):0;if(r<50)np.push({block:b,clf,reason:'Low quality ('+r+'%)',score:r})})});
+  bl.forEach(b=>{BLOCKS[b].forEach(clf=>{const d=data.find(x=>x.block===b&&x.clf===clf);if(!d){np.push({block:b,clf,reason:'No submission',score:0});return}let f=0,t=0;SECTIONS.forEach(s=>s.indicators.forEach(i=>{t++;if(isFilled(d.indicators[i]))f++}));const r=t>0?Math.round((f/t)*100):0;if(r<50)np.push({block:b,clf,reason:'Low quality ('+r+'%)',score:r})})});
   np.sort((a,b)=>a.score-b.score);
   let h='<table class="data-table"><thead><tr><th>Block</th><th>CLF</th><th>Score</th><th>Issue</th></tr></thead><tbody>';
   if(np.length===0)h+='<tr><td colspan="4" style="text-align:center;color:var(--accent-green);padding:20px">All CLFs performing well!</td></tr>';
-  np.slice(0,15).forEach(c=>{h+=`<tr><td>${c.block}</td><td style="max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${shortClf(c.clf)}</td><td><span style="color:var(--accent-red);font-weight:700">${c.score}%</span></td><td><span class="badge badge-red">${c.reason}</span></td></tr>`});
+  np.slice(0,15).forEach(c=>{h+=`<tr><td>${escapeHtml(c.block)}</td><td style="max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(shortClf(c.clf))}</td><td><span style="color:var(--accent-red);font-weight:700">${c.score}%</span></td><td><span class="badge badge-red">${escapeHtml(c.reason)}</span></td></tr>`});
   h+='</tbody></table>';
   document.getElementById('npClfTable').innerHTML=h;
 }
@@ -1254,14 +1339,114 @@ function renderCompChart(data,bl){
   newChart('chartCompletionBlock','doughnut',{labels:cd.map(c=>c.block),datasets:[{data:cd.map(c=>c.rate),backgroundColor:cd.map(c=>BLOCK_COLORS[c.block]||'#666'),borderColor:'var(--bg-card)',borderWidth:3,hoverOffset:8}]},{responsive:true,maintainAspectRatio:false,cutout:'65%',plugins:{legend:{position:'bottom',labels:{color:'#9498b3',padding:12,font:{size:11}}}}});
 }
 
+const chartConfigs={};
+let modalChartInstance=null;
+
+function attachChartExpandButton(canvas,id){
+  const card=canvas.closest('.card');
+  if(!card) return;
+  const header=card.querySelector('.card-header');
+  if(!header||header.querySelector('.chart-expand-btn[data-chart-id="'+id+'"]')) return;
+  let rightWrap=header.querySelector('.card-header-right');
+  if(!rightWrap){
+    rightWrap=document.createElement('div');
+    rightWrap.className='card-header-right';
+    const existingBadge=header.querySelector('.card-badge');
+    if(existingBadge) rightWrap.appendChild(existingBadge);
+    header.appendChild(rightWrap);
+  }
+  const btn=document.createElement('button');
+  btn.type='button';
+  btn.className='chart-expand-btn';
+  btn.dataset.chartId=id;
+  btn.title='Open larger chart popup';
+  btn.textContent='⛶ Expand';
+  btn.onclick=()=>openChartModal(id);
+  rightWrap.appendChild(btn);
+}
+
+function openChartModal(id){
+  const cfg=chartConfigs[id];
+  if(!cfg) return;
+  const srcCanvas=document.getElementById(id);
+  const titleEl=srcCanvas?.closest('.card')?.querySelector('.card-header h3');
+  document.getElementById('chartModalTitle').textContent=titleEl?titleEl.textContent.trim():'Chart Visualization';
+  document.getElementById('chartModal').classList.add('show');
+  if(modalChartInstance){try{modalChartInstance.destroy()}catch(e){}modalChartInstance=null;}
+  const modalCanvas=document.getElementById('chartModalCanvas');
+  const clonedData={
+    labels:cfg.data.labels?[...cfg.data.labels]:[],
+    datasets:(cfg.data.datasets||[]).map(ds=>({...ds,data:Array.isArray(ds.data)?[...ds.data]:ds.data}))
+  };
+  const baseOpts=cfg.options||{};
+  const clonedOpts={
+    ...baseOpts,
+    responsive:true,
+    maintainAspectRatio:false,
+    plugins:{
+      ...(baseOpts.plugins||{}),
+      legend:{
+        ...(baseOpts.plugins?.legend||{}),
+        labels:{...(baseOpts.plugins?.legend?.labels||{}),font:{size:13},padding:14}
+      }
+    }
+  };
+  if(baseOpts.scales){
+    clonedOpts.scales={};
+    Object.keys(baseOpts.scales).forEach(k=>{
+      const sc=baseOpts.scales[k];
+      clonedOpts.scales[k]={...sc};
+      if(sc.ticks) clonedOpts.scales[k].ticks={...sc.ticks,font:{...(sc.ticks.font||{}),size:12}};
+      if(sc.pointLabels) clonedOpts.scales[k].pointLabels={...sc.pointLabels,font:{...(sc.pointLabels.font||{}),size:13}};
+    });
+  }
+  modalChartInstance=new Chart(modalCanvas,{type:cfg.type,data:clonedData,options:clonedOpts});
+}
+
+function closeChartModal(){
+  document.getElementById('chartModal').classList.remove('show');
+  if(modalChartInstance){try{modalChartInstance.destroy()}catch(e){}modalChartInstance=null;}
+}
+
+function openCardModal(btn){
+  const card=btn?.closest('.card');
+  if(!card) return;
+  const titleEl=card.querySelector('.card-header h3');
+  const bodyEl=card.querySelector('.card-body');
+  if(!bodyEl) return;
+  document.getElementById('tableModalTitle').textContent=titleEl?titleEl.textContent.trim():'Expanded View';
+  const modalBody=document.getElementById('tableModalBody');
+  modalBody.innerHTML=bodyEl.innerHTML;
+  document.getElementById('tableModal').classList.add('show');
+}
+
+function closeTableModal(){
+  document.getElementById('tableModal').classList.remove('show');
+  document.getElementById('tableModalBody').innerHTML='';
+}
+
 function newChart(id,type,data,opts){
   const c=document.getElementById(id);
   if(!c) return;
   if(chartInstances[id]) try{chartInstances[id].destroy()}catch(e){}
+  chartConfigs[id]={type,data,options:opts||{}};
   chartInstances[id]=new Chart(c,{type,data,options:opts||{}});
+  attachChartExpandButton(c,id);
+  c.ondblclick=()=>openChartModal(id);
 }
 
 // ═══ SECTOR TABS ═══
+
+const REV_ALIASES = {'Receipt A/c':'Receipt','Payment A/c':'Payment'};
+function getRowIndicatorVal(d,ind,isPreApril){
+  if(!d||!d.indicators) return undefined;
+  if(isPreApril){
+    const cumKey='Cumulative - '+(REV_ALIASES[ind]||ind);
+    const cv=d.indicators[cumKey];
+    if(isFilled(cv)) return cv;
+  }
+  return d.indicators[ind];
+}
 
 function renderSectorTabs(){
   SECTIONS.forEach(sec=>{
@@ -1309,11 +1494,11 @@ function renderSectorTabs(){
         let displayVal, subLabel='';
         if(isTextIndicator(ind)){
           let totalCount=0, received=0;
-          d.forEach(x=>{const v=x.indicators[ind]||'';if(v&&String(v).trim()!==''){received++;totalCount+=getTextCount(v)}});
+          d.forEach(x=>{const v=getRowIndicatorVal(x,ind,isPreApril)||'';if(v&&String(v).trim()!==''){received++;totalCount+=getTextCount(v)}});
           displayVal=received+'/'+d.length;
           subLabel= totalCount>0 ? totalCount+' trainings' : 'none';
         } else {
-          let sum=0;d.forEach(x=>{const v=Number(x.indicators[ind]||0);if(!isNaN(v))sum+=v});
+          let sum=0;d.forEach(x=>{const raw=getRowIndicatorVal(x,ind,isPreApril);const v=Number(raw||0);if(!isNaN(v))sum+=v});
           displayVal=formatNum(sum);
         }
         html+=`<div class="kpi-card" style="background:${sec.color}08"><div class="kpi-icon" style="background:${sec.color}22;color:${sec.color}">${isTextIndicator(ind)?'📋':'📊'}</div><div class="kpi-value" style="color:${sec.color}">${displayVal}</div><div class="kpi-label">${ind}</div>${subLabel?`<div class="kpi-trend neutral" style="font-size:10px">${subLabel}</div>`:''}</div>`;
@@ -1321,13 +1506,13 @@ function renderSectorTabs(){
     }
     html+='</div><div class="panel-row cols-2">';
     if(sec.id==='cumulative'){
-      html+=`<div class="card"><div class="card-header"><h3>📊 Monthly vs Cumulative — All Indicators</h3><span class="card-badge badge-blue" style="font-size:9px">${isPreApril?'Baseline up to '+m:'Apr → '+m}</span></div><div class="card-body no-pad" id="table${sec.id}Indicators"></div></div>`;
+      html+=`<div class="card"><div class="card-header"><h3>📊 Monthly vs Cumulative — All Indicators</h3><div class="card-header-right"><span class="card-badge badge-blue" style="font-size:9px">${isPreApril?'Baseline up to '+m:'Apr → '+m}</span><button type="button" class="chart-expand-btn" onclick="openCardModal(this)" title="Open larger view">⛶ Expand</button></div></div><div class="card-body no-pad" id="table${sec.id}Indicators"></div></div>`;
       html+=`<div class="card"><div class="card-header"><h3>${sec.icon} Block-wise Cumulative</h3></div><div class="card-body"><div class="chart-container tall"><canvas id="chart${sec.id}BlockInd"></canvas></div></div></div>`;
     } else {
       html+=`<div class="card"><div class="card-header"><h3>${sec.icon} Block-wise ${sec.name}</h3></div><div class="card-body"><div class="chart-container tall"><canvas id="chart${sec.id}BlockInd"></canvas></div></div></div>`;
-      html+=`<div class="card"><div class="card-header"><h3>${sec.icon} All Indicators</h3></div><div class="card-body no-pad"><div class="table-scroll" id="table${sec.id}Indicators"></div></div></div>`;
+      html+=`<div class="card"><div class="card-header"><h3>${sec.icon} All Indicators</h3><div class="card-header-right"><button type="button" class="chart-expand-btn" onclick="openCardModal(this)" title="Open larger view">⛶ Expand</button></div></div><div class="card-body no-pad"><div class="table-scroll" id="table${sec.id}Indicators"></div></div></div>`;
     }
-    html+='</div><div class="panel-row cols-1"><div class="card"><div class="card-header"><h3>🔍 CLF-wise — '+sec.name+'</h3></div><div class="card-body no-pad"><div class="block-selector" id="clfSelector'+sec.id+'"></div><div class="clf-list" id="clfGrid'+sec.id+'"></div></div></div></div>';
+    html+='</div><div class="panel-row cols-1"><div class="card"><div class="card-header"><h3>🔍 CLF-wise — '+sec.name+'</h3><div class="card-header-right"><button type="button" class="chart-expand-btn" onclick="openCardModal(this)" title="Open larger view">⛶ Expand</button></div></div><div class="card-body no-pad"><div class="block-selector" id="clfSelector'+sec.id+'"></div><div class="clf-list" id="clfGrid'+sec.id+'"></div></div></div></div>';
     p.innerHTML=html;
 
     if(isActive){
@@ -1358,15 +1543,19 @@ function renderSectorBlockChart(sec,data,blocks){
     });
     newChart(cid,'bar',{labels:topInds.map(i=>i.length>24?i.substring(0,24)+'...':i),datasets},chartOpts('vertical'));
   } else {
+    const m=getCurrentMonth();
+    const isPreApril=m<getAprilMonth(m);
     const topI=sec.indicators.filter(i=>!isTextIndicator(i)&&!i.includes('Type of Model')&&!i.includes('VRF Utilization')).slice(0,10);
     newChart(cid,'bar',{labels:topI.map(i=>i.length>28?i.substring(0,28)+'...':i),
-      datasets:blocks.map(b=>({label:b,data:topI.map(ind=>{let s=0;data.filter(d=>d.block===b).forEach(d=>{const v=Number(d.indicators[ind]||0);if(!isNaN(v))s+=v});return s}),backgroundColor:(BLOCK_COLORS[b]||'#666')+'99',borderColor:BLOCK_COLORS[b]||'#666',borderRadius:3}))},chartOpts('vertical'));
+      datasets:blocks.map(b=>({label:b,data:topI.map(ind=>{let s=0;data.filter(d=>d.block===b).forEach(d=>{const v=Number(getRowIndicatorVal(d,ind,isPreApril)||0);if(!isNaN(v))s+=v});return s}),backgroundColor:(BLOCK_COLORS[b]||'#666')+'99',borderColor:BLOCK_COLORS[b]||'#666',borderRadius:3}))},chartOpts('vertical'));
   }
 }
 
 function renderSectorIndicatorTable(sec,data,blocks){
   const e=document.getElementById('table'+sec.id+'Indicators');
   if(!e) return;
+  const m=getCurrentMonth();
+  const isPreApril=m<getAprilMonth(m);
   let h='<table class="data-table"><thead><tr><th>Indicator</th>';blocks.forEach(b=>h+=`<th>${b}</th>`);h+='<th>Total</th><th>Avg</th></tr></thead><tbody>';
   sec.indicators.forEach(ind=>{
     const isText=isTextIndicator(ind);
@@ -1376,12 +1565,12 @@ function renderSectorIndicatorTable(sec,data,blocks){
       const bdata=data.filter(d=>d.block===b);
       if(isText){
         let totalCount=0, received=0;
-        bdata.forEach(d=>{const v=d.indicators[ind]||'';if(v&&String(v).trim()!==''){received++;totalCount+=getTextCount(v)}});
+        bdata.forEach(d=>{const v=getRowIndicatorVal(d,ind,isPreApril)||'';if(v&&String(v).trim()!==''){received++;totalCount+=getTextCount(v)}});
         ts+=totalCount; tCount+=received;
         h+=`<td style="text-align:right">${bdata.length>0?received+'/'+bdata.length:'—'}</td>`;
       } else {
         let s=0;
-        bdata.forEach(d=>{const v=Number(d.indicators[ind]||0);if(!isNaN(v))s+=v});
+        bdata.forEach(d=>{const v=Number(getRowIndicatorVal(d,ind,isPreApril)||0);if(!isNaN(v))s+=v});
         ts+=s; tCount+=1;
         h+=`<td style="text-align:right">${formatNum(Math.round(s))}</td>`;
       }
@@ -1415,31 +1604,38 @@ function renderCumulativeIndicatorTables(sec,data,blocks){
     h+='<th style="text-align:right;font-size:9px;border-left:2px solid var(--border)">Monthly</th><th style="text-align:right;font-size:9px">Cumul.</th></tr></thead><tbody>';
     inds.forEach(ind=>{
       const isText=isTextIndicator(ind);
-      h+=`<tr><td style="max-width:240px;font-weight:500">${ind}</td>`;
+      const snapTag=isSnapshotIndicator(ind)?' <span class="badge badge-blue" style="font-size:9px;padding:1px 5px;margin-left:4px" title="Point-in-time balance/count (shows latest value instead of multi-month sum)">Latest</span>':'';
+      h+=`<tr><td style="max-width:240px;font-weight:500">${ind}${snapTag}</td>`;
       let totalM=0, totalC=0;
       blocks.forEach(b=>{
         if(isText){
           let mCount=0, cCount=0;
+          const april=getAprilMonth(m);
+          const isPreApril=m<april;
+          const months=getMonthsInRange(april,m);
           (BLOCKS[b]||[]).forEach(clf=>{
             const v=cumData[b]&&cumData[b][clf]&&cumData[b][clf][ind];
             if(v){
-              const mData=allData.filter(x=>x.block===b&&x.clf===clf&&x.month===m);
-              mData.forEach(d=>{const val=d.indicators[ind]||'';if(val&&String(val).trim()!=='')mCount+=getTextCount(val)});
-              // Include the pre-April baseline list (Sl. No. 8) in the cumulative count
-              allData.filter(x=>x.block===b&&x.clf===clf&&x.month&&x.month<getAprilMonth(m)).forEach(d=>{
-                const bv=d.indicators['Cumulative - '+ind];
-                if(bv&&String(bv).trim()!=='')cCount+=getTextCount(bv);
+              let clfM=0, clfBase=0;
+              allData.filter(x=>x.block===b&&x.clf===clf&&x.month===m).forEach(d=>{
+                const val=d.indicators[ind]||'';
+                if(val&&String(val).trim()!=='') clfM+=getTextCount(val);
               });
-              // For cumulative text, count across all months
-              const months=getMonthsInRange(getAprilMonth(m),m);
+              // Include the pre-April baseline list (Sl. No. 8) in the cumulative count, falling back to monthly col
+              allData.filter(x=>x.block===b&&x.clf===clf&&x.month&&x.month<april).forEach(d=>{
+                const bv=d.indicators['Cumulative - '+ind];
+                const fv=(bv&&String(bv).trim()!=='')?bv:d.indicators[ind];
+                if(fv&&String(fv).trim()!=='') clfBase+=getTextCount(fv);
+              });
+              if(isPreApril&&clfM===0&&clfBase>0) clfM=clfBase;
+              mCount+=clfM;
+              cCount+=clfBase;
               months.forEach(mm=>{
                 allData.filter(x=>x.block===b&&x.clf===clf&&x.month===mm).forEach(d=>{
                   const val=d.indicators[ind]||'';
-                  if(val&&String(val).trim()!==''){
-                    if(mm===m){}else cCount+=getTextCount(val)}
+                  if(val&&String(val).trim()!=='') cCount+=getTextCount(val);
                 });
               });
-              cCount+=mCount; // add current month to cumulative
             }
           });
           totalM+=mCount; totalC+=cCount;
@@ -1488,7 +1684,7 @@ function renderClfDrillDown(sec,data,blocks){
     const cumData=isCumul?getCumulativeData(m):null;
     clfs.forEach(clf=>{
       const d=data.find(x=>x.block===b&&x.clf===clf);let f=0,t=0;
-      if(d){sec.indicators.forEach(i=>{t++;if(d.indicators[i]!=='')f++})}
+      if(d){sec.indicators.forEach(i=>{t++;if(isFilled(d.indicators[i]))f++})}
       if(isCumul && cumData && cumData[b] && cumData[b][clf]){
         // Show cumulative totals instead of coverage
         let cumSum=0;
@@ -1533,7 +1729,7 @@ window.seClick=function(sid,block){
       h+=`<div class="clf-card" onclick="openClfModal('${block}','${clf.replace(/'/g,"\\'")}','${sec.id}')"><div class="clf-name">${clf}</div><div class="clf-meta"><span class="clf-stat">Cumul: <strong style="color:var(--accent-blue)">${formatNum(Math.round(cumSum))}</strong></span><span class="clf-stat">Monthly: <strong>${formatNum(Math.round(monthSum))}</strong></span><span class="clf-stat">Growth: <strong style="color:${cl}">${growth>=0?'+':''}${growth}%</strong></span></div><div class="progress progress-sm" style="margin-top:8px"><div class="progress-fill" style="width:${Math.min(100,Math.abs(growth))}%;background:var(--accent-blue)"></div></div></div>`;
     } else {
       const d2=d.find(x=>x.block===block&&x.clf===clf);let f=0,t=0;
-      if(d2){sec.indicators.forEach(i=>{t++;if(d2.indicators[i]!=='')f++})}
+      if(d2){sec.indicators.forEach(i=>{t++;if(isFilled(d2.indicators[i]))f++})}
       const r=t>0?Math.round((f/t)*100):0;
       const cl=r>80?'var(--accent-green)':r>50?'var(--accent-amber)':'var(--accent-red)';
       h+=`<div class="clf-card" onclick="openClfModal('${block}','${clf.replace(/'/g,"\\'")}','${sec.id}')"><div class="clf-name">${clf}</div><div class="clf-meta"><span class="clf-stat">Coverage: <strong style="color:${cl}">${r}%</strong></span><span class="clf-stat">Filled: <strong>${f}/${t}</strong></span></div><div class="progress progress-sm" style="margin-top:8px"><div class="progress-fill" style="width:${r}%;background:${cl}"></div></div></div>`;
@@ -1592,25 +1788,47 @@ function openClfModal(block,clf,secId){
 }
 
 function closeModal(){document.getElementById('clfModal').classList.remove('show')}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeChartModal();closeTableModal();}});
 
 // ═══ QUALITY TAB ═══
 
 function renderQualityTab(){
   const m=getCurrentMonth();
+  const isPreApril=m<getAprilMonth(m);
   const data=getFilteredData(m);
   const bl=getVisibleBlocks();
   const qb={};
-  bl.forEach(x=>{let f=0,t=0;data.filter(d=>d.block===x).forEach(d=>{SECTIONS.forEach(s=>s.indicators.forEach(i=>{t++;if(d.indicators[i]!=='')f++}))});qb[x]=t>0?Math.round((f/t)*100):0});
+  bl.forEach(x=>{let f=0,t=0;data.filter(d=>d.block===x).forEach(d=>{SECTIONS.forEach(s=>s.indicators.forEach(i=>{t++;if(isFilled(d.indicators[i]))f++}))});qb[x]=t>0?Math.round((f/t)*100):0});
   newChart('chartQuality','bar',{labels:Object.keys(qb),datasets:[{label:'Data Quality %',data:Object.values(qb),backgroundColor:Object.values(qb).map(v=>v>80?'rgba(16,185,129,.6)':v>50?'rgba(245,158,11,.6)':'rgba(239,68,68,.6)'),borderRadius:6}]},{...chartOpts('vertical'),scales:{...chartOpts('vertical').scales,y:{...chartOpts('vertical').scales.y,max:100}}});
 
   let issues=[];
-  data.forEach(d=>{let e=0;SECTIONS.forEach(s=>s.indicators.forEach(i=>{if(d.indicators[i]==='')e++}));if(e>10)issues.push({block:d.block,clf:shortClf(d.clf),type:'Missing Data',desc:e+' indicators missing',sev:e>20?'high':'medium'});const l=Number(d.indicators['No. of Loan Sanctioned']||0);const rp=Number(d.indicators['Loan Repayment']||0);if(rp>l&&l>0)issues.push({block:d.block,clf:shortClf(d.clf),type:'Abnormal Value',desc:'Repayment > sanctioned',sev:'high'});const np=Number(d.indicators['No. of SHG Having NPA']||0);const sg=Number(d.indicators['No. of SHG in CLF']||0);if(np>sg&&sg>0)issues.push({block:d.block,clf:shortClf(d.clf),type:'Inconsistency',desc:'NPA > SHG count',sev:'high'})});
+  data.forEach(d=>{
+    let e=0;SECTIONS.forEach(s=>s.indicators.forEach(i=>{if(!isFilled(d.indicators[i]))e++}));
+    if(e>10)issues.push({block:d.block,clf:shortClf(d.clf),type:'Missing Data',desc:e+' indicators missing',sev:e>20?'high':'medium'});
+    const l=Number(d.indicators['No. of Loan Sanctioned']||0);
+    const amt=Number(d.indicators['Amount Sanctioned']||0);
+    const rp=Number(d.indicators['Loan Repayment']||0);
+    const sg=Number(d.indicators['No. of SHG in CLF']||0);
+    const act=Number(d.indicators['No. of SHG Having Active Loan']||0);
+    const np=Number(d.indicators['No. of SHG Having NPA']||0);
+    const lok=Number(d.indicators['No. of SHGs Completed LokOS Profiling']||0);
+    const bnk=Number(d.indicators['No. of SHGs having Bank A/C']||0);
+    const grd=Number(d.indicators['SHG Grade A']||0)+Number(d.indicators['SHG Grade B']||0)+Number(d.indicators['SHG Grade C']||0)+Number(d.indicators['SHG Grade D']||0);
+    if(l>1000)issues.push({block:d.block,clf:shortClf(d.clf),type:'Abnormal Value',desc:'Loan count ('+formatNum(l)+') looks like ₹ amount',sev:'high'});
+    if(amt>0&&l===0)issues.push({block:d.block,clf:shortClf(d.clf),type:'Inconsistency',desc:'Amount Sanctioned ₹'+formatNum(amt)+' with 0 loans',sev:'high'});
+    if(l>0&&amt===0&&!isPreApril)issues.push({block:d.block,clf:shortClf(d.clf),type:'Inconsistency',desc:l+' loans sanctioned with ₹0 amount',sev:'medium'});
+    if(rp>l&&l>0)issues.push({block:d.block,clf:shortClf(d.clf),type:'Abnormal Value',desc:'Repayment > sanctioned',sev:'high'});
+    if(sg>0&&np>sg)issues.push({block:d.block,clf:shortClf(d.clf),type:'Inconsistency',desc:'NPA SHGs ('+np+') > Total SHGs ('+sg+')',sev:'high'});
+    if(sg>0&&act>sg)issues.push({block:d.block,clf:shortClf(d.clf),type:'Inconsistency',desc:'Active Loan SHGs ('+act+') > Total SHGs ('+sg+')',sev:'high'});
+    if(sg>0&&lok>sg)issues.push({block:d.block,clf:shortClf(d.clf),type:'Inconsistency',desc:'LokOS SHGs ('+lok+') > Total SHGs ('+sg+')',sev:'medium'});
+    if(sg>0&&bnk>sg)issues.push({block:d.block,clf:shortClf(d.clf),type:'Inconsistency',desc:'Bank A/C SHGs ('+bnk+') > Total SHGs ('+sg+')',sev:'medium'});
+    if(sg>0&&grd>sg)issues.push({block:d.block,clf:shortClf(d.clf),type:'Inconsistency',desc:'SHG Grades A-D ('+grd+') > Total SHGs ('+sg+')',sev:'medium'});
+  });
   let ih=issues.length===0?'<div class="empty-state"><div class="empty-icon">✅</div><p>No issues detected</p></div>':'';
-  issues.slice(0,20).forEach(iss=>{ih+=`<div class="quality-item"><div class="quality-dot" style="background:${iss.sev==='high'?'var(--accent-red)':'var(--accent-amber)'}"></div><div class="quality-info"><div class="q-title">${iss.type}</div><div class="q-desc">${iss.block} — ${iss.clf}: ${iss.desc}</div></div><span class="badge badge-${iss.sev==='high'?'red':'amber'}">${iss.sev}</span></div>`});
+  issues.slice(0,25).forEach(iss=>{ih+=`<div class="quality-item"><div class="quality-dot" style="background:${iss.sev==='high'?'var(--accent-red)':'var(--accent-amber)'}"></div><div class="quality-info"><div class="q-title">${escapeHtml(iss.type)}</div><div class="q-desc">${escapeHtml(iss.block)} — ${escapeHtml(iss.clf)}: ${escapeHtml(iss.desc)}</div></div><span class="badge badge-${iss.sev==='high'?'red':'amber'}">${iss.sev}</span></div>`});
   document.getElementById('dataIssuesList').innerHTML=ih;
 
-  const ms=SECTIONS.map(s=>{let mi=0,t=0;data.forEach(d=>s.indicators.forEach(i=>{t++;if(d.indicators[i]==='')mi++}));return{n:s.name.replace(' Report','').replace(' Livelihood',''),r:t>0?Math.round((mi/t)*100):0}});
+  const ms=SECTIONS.map(s=>{let mi=0,t=0;data.forEach(d=>s.indicators.forEach(i=>{t++;if(!isFilled(d.indicators[i]))mi++}));return{n:s.name.replace(' Report','').replace(' Livelihood',''),r:t>0?Math.round((mi/t)*100):0}});
   newChart('chartMissingSector','bar',{labels:ms.map(s=>s.n),datasets:[{label:'Missing %',data:ms.map(s=>s.r),backgroundColor:'rgba(239,68,68,.5)',borderRadius:4}]},chartOpts('vertical'));
 
   let ah='';
@@ -1623,18 +1841,20 @@ function renderQualityTab(){
 
 function renderTrendsTab(){
   const months=[];
+  const cur=getCurrentMonth();
   const now=new Date();
-  for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'))}
+  const [cy,cm]=cur?cur.split('-').map(Number):[now.getFullYear(),now.getMonth()+1];
+  for(let i=5;i>=0;i--){const d=new Date(cy,cm-1-i,1);months.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'))}
   const bl=getVisibleBlocks();
 
   const lT=months.map(m=>getFilteredData(m).reduce((s,x)=>s+Number(x.indicators['No. of Loan Sanctioned']||0),0));
   const sT=months.map(m=>getFilteredData(m).reduce((s,x)=>s+Number(x.indicators['No. of SHG in CLF']||0),0));
-  const qT=months.map(m=>{let f=0,t=0;getFilteredData(m).forEach(x=>{SECTIONS.forEach(s=>s.indicators.forEach(i=>{t++;if(x.indicators[i]!=='')f++}))});return t>0?Math.round((f/t)*100):0});
+  const qT=months.map(m=>{let f=0,t=0;getFilteredData(m).forEach(x=>{SECTIONS.forEach(s=>s.indicators.forEach(i=>{t++;if(isFilled(x.indicators[i]))f++}))});return t>0?Math.round((f/t)*100):0});
   const ml=months.map(m=>{const[y,mo]=m.split('-');return['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+mo]+' '+y.slice(2)});
 
   newChart('chartTrendMain','line',{labels:ml,datasets:[{label:'Loans Sanctioned',data:lT,borderColor:'#3b82f6',backgroundColor:'rgba(59,130,246,.1)',fill:true,tension:.4,pointRadius:4},{label:'SHGs',data:sT,borderColor:'#10b981',backgroundColor:'rgba(16,185,129,.1)',fill:true,tension:.4,pointRadius:4,yAxisID:'y1'},{label:'Data Quality %',data:qT,borderColor:'#f59e0b',borderDash:[5,5],tension:.4,pointRadius:4,yAxisID:'y2'}]},{responsive:true,maintainAspectRatio:false,scales:{x:{grid:{color:'rgba(42,45,62,.4)'},ticks:{color:'#6b6f8a',font:{size:10}}},y:{position:'left',grid:{color:'rgba(42,45,62,.4)'},ticks:{color:'#6b6f8a'}},y1:{position:'right',grid:{display:false},ticks:{color:'#10b981'}},y2:{display:false,min:0,max:100}},plugins:{legend:{labels:{color:'#9498b3',padding:12}}}});
 
-  newChart('chartBlockTrend','line',{labels:ml,datasets:bl.map(b=>({label:b,data:months.map(m=>{let f=0,t=0;getFilteredData(m).filter(x=>x.block===b).forEach(x=>{SECTIONS.forEach(s=>s.indicators.forEach(i=>{t++;if(x.indicators[i]!=='')f++}))});return t>0?Math.round((f/t)*100):0}),borderColor:BLOCK_COLORS[b]||'#666',backgroundColor:(BLOCK_COLORS[b]||'#666')+'15',fill:false,tension:.4,pointRadius:4,borderWidth:2}))},{responsive:true,maintainAspectRatio:false,scales:{x:{grid:{color:'rgba(42,45,62,.4)'},ticks:{color:'#6b6f8a',font:{size:10}}},y:{min:0,max:100,grid:{color:'rgba(42,45,62,.4)'},ticks:{color:'#6b6f8a',callback:v=>v+'%'}}},plugins:{legend:{labels:{color:'#9498b3',padding:12}}}});
+  newChart('chartBlockTrend','line',{labels:ml,datasets:bl.map(b=>({label:b,data:months.map(m=>{let f=0,t=0;getFilteredData(m).filter(x=>x.block===b).forEach(x=>{SECTIONS.forEach(s=>s.indicators.forEach(i=>{t++;if(isFilled(x.indicators[i]))f++}))});return t>0?Math.round((f/t)*100):0}),borderColor:BLOCK_COLORS[b]||'#666',backgroundColor:(BLOCK_COLORS[b]||'#666')+'15',fill:false,tension:.4,pointRadius:4,borderWidth:2}))},{responsive:true,maintainAspectRatio:false,scales:{x:{grid:{color:'rgba(42,45,62,.4)'},ticks:{color:'#6b6f8a',font:{size:10}}},y:{min:0,max:100,grid:{color:'rgba(42,45,62,.4)'},ticks:{color:'#6b6f8a',callback:v=>v+'%'}}},plugins:{legend:{labels:{color:'#9498b3',padding:12}}}});
 
   const aT=months.map(m=>getFilteredData(m).reduce((s,x)=>s+Number(x.indicators['Amount Sanctioned']||0),0));
   const rT=months.map(m=>getFilteredData(m).reduce((s,x)=>s+Number(x.indicators['Loan Repayment']||0),0));
